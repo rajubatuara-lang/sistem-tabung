@@ -157,7 +157,7 @@ export default function DashboardPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#F0EDE8" vertical={false} />
                 <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#A8A29E' }} axisLine={false} tickLine={false} />
                 <YAxis tickFormatter={(v) => formatCompactRupiah(Number(v))} tick={{ fontSize: 11, fill: '#A8A29E' }} axisLine={false} tickLine={false} width={70} />
-                <Tooltip formatter={tooltipFormatter} contentStyle={{ borderRadius: 16, border: '1px solid #F0EDE8' }} cursor={{ fill: '#F5F3EE' }} />
+                <Tooltip formatter={rupiahTooltipFormatter} cursor={{ fill: '#F5F3EE' }} contentStyle={{ borderRadius: 16, border: '1px solid #F0EDE8' }} />
                 <Bar dataKey="total" name="Total Setoran" fill="#7C9A83" radius={[10, 10, 0, 0]} maxBarSize={60} />
               </BarChart>
             </ResponsiveContainer>
