@@ -49,13 +49,13 @@ export default function IncomePage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari pemasukan..."
-            className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-stone-200 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-sage-400/40 focus:border-sage-400 transition"
+            className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-blue-200 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-blue-400/40 focus:border-blue-400 transition"
           />
         </div>
         <select
           value={ownerFilter}
           onChange={(e) => setOwnerFilter(e.target.value)}
-          className="px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-sage-400/40 transition"
+          className="px-4 py-2.5 rounded-xl border border-blue-200 bg-white text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-blue-400/40 transition"
         >
           <option value="">Semua Pemilik</option>
           <option value={space?.partner1_name}>{space?.partner1_name || 'Pasangan 1'}</option>
@@ -63,20 +63,20 @@ export default function IncomePage() {
         </select>
         <button
           onClick={() => openModal('income')}
-          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sage-700 text-white text-sm font-semibold hover:bg-sage-800 transition-colors shrink-0"
+          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 text-white text-sm font-semibold hover:from-green-600 hover:to-emerald-700 transition-all shadow-lg shadow-green-500/30 shrink-0"
         >
           <Plus size={16} /> Tambah
         </button>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-6">
-        <div className="bg-white rounded-3xl p-5 border border-stone-100 shadow-sm">
-          <p className="text-xs text-stone-400">Total Pemasukan</p>
-          <p className="font-display text-xl font-semibold text-sage-700 mt-1">{formatRupiah(total)}</p>
+        <div className="bg-white rounded-3xl p-5 border border-green-100 shadow-sm">
+          <p className="text-xs text-stone-500 font-medium">Total Pemasukan</p>
+          <p className="font-display text-xl font-semibold text-green-700 mt-1">{formatRupiah(total)}</p>
         </div>
-        <div className="bg-white rounded-3xl p-5 border border-stone-100 shadow-sm">
-          <p className="text-xs text-stone-400">Jumlah Catatan</p>
-          <p className="font-display text-xl font-semibold text-stone-900 mt-1">{incomes.length}</p>
+        <div className="bg-white rounded-3xl p-5 border border-blue-100 shadow-sm">
+          <p className="text-xs text-stone-500 font-medium">Jumlah Catatan</p>
+          <p className="font-display text-xl font-semibold text-blue-700 mt-1">{incomes.length}</p>
         </div>
       </div>
 
@@ -107,7 +107,7 @@ export default function IncomePage() {
                     <td className="py-3 font-medium text-stone-800">{t.title}</td>
                     <td className="py-3 text-stone-500">{t.category}</td>
                     <td className="py-3 text-stone-500">{t.owner_name}</td>
-                    <td className="py-3 text-right font-semibold text-sage-700 whitespace-nowrap">{formatRupiah(t.amount)}</td>
+                    <td className="py-3 text-right font-semibold text-green-700 whitespace-nowrap">{formatRupiah(t.amount)}</td>
                     <td className="py-3 text-right">
                       <button
                         onClick={() => setToDelete(t)}

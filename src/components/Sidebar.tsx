@@ -36,15 +36,15 @@ export default function Sidebar({
   space: Space | null;
 }) {
   return (
-    <aside className="hidden lg:flex flex-col fixed inset-y-0 left-0 w-64 bg-white border-r border-stone-100 z-30">
-      <div className="px-6 py-6 border-b border-stone-100">
+    <aside className="hidden lg:flex flex-col fixed inset-y-0 left-0 w-64 bg-white/80 backdrop-blur-xl border-r border-blue-100/50 z-30 shadow-xl shadow-blue-500/5">
+      <div className="px-6 py-6 border-b border-blue-100/50">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-sage-600 text-white flex items-center justify-center">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/30">
             <Wallet size={20} />
           </div>
           <div>
-            <p className="font-display font-semibold text-stone-900 leading-tight">OUR POCKET</p>
-            <p className="text-xs text-stone-400">{space?.name || 'Ruang Keuangan'}</p>
+            <p className="font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 leading-tight">Tabungan Bersama</p>
+            <p className="text-xs text-stone-500">{space?.name || 'Ruang Keuangan'}</p>
           </div>
         </div>
       </div>
@@ -54,22 +54,22 @@ export default function Sidebar({
           <button
             key={key}
             onClick={() => setPage(key)}
-            className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+            className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
               page === key
-                ? 'bg-sage-50 text-sage-800'
-                : 'text-stone-500 hover:bg-stone-50 hover:text-stone-700'
+                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/30'
+                : 'text-stone-600 hover:bg-blue-50 hover:text-blue-600'
             }`}
           >
-            <Icon size={18} className={page === key ? 'text-sage-700' : 'text-stone-400'} />
+            <Icon size={18} className={page === key ? 'text-white' : 'text-stone-400'} />
             {label}
           </button>
         ))}
       </nav>
 
-      <div className="px-3 py-4 border-t border-stone-100">
+      <div className="px-3 py-4 border-t border-blue-100/50">
         <button
           onClick={onSignOut}
-          className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-stone-400 hover:bg-stone-50 hover:text-stone-600 transition-colors w-full"
+          className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-stone-500 hover:bg-red-50 hover:text-red-600 transition-colors w-full"
         >
           <LogOut size={18} />
           Keluar

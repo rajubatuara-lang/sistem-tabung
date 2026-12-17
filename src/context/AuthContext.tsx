@@ -26,28 +26,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refreshProfile = useCallback(async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      setProfile(null);
-      return;
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        setProfile(null);
+        return;
+      }
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .maybeSingle();
+      if (error) {
+        console.error('Failed to load profile', error);
+        return;
+      }
+      if (data) setProfile(data as Profile);
+    } catch (error) {
+      console.error('Error refreshing profile:', error);
     }
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', user.id)
-      .maybeSingle();
-    if (error) {
-      console.error('Failed to load profile', error);
-      return;
-    }
-    if (data) setProfile(data as Profile);
   }, []);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
+    supabase.auth.getSession().then(async ({ data }) => {
       setSession(data.session);
-      if (data.session) refreshProfile();
-      else setLoading(false);
+      if (data.session) {
+        await refreshProfile();
+        setLoading(false);
+      } else {
+        setLoading(false);
+      }
     });
 
     const {
@@ -55,8 +63,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } = supabase.auth.onAuthStateChange((event, newSession) => {
       (async () => {
         setSession(newSession);
-        if (newSession) await refreshProfile();
-        else {
+        if (newSession) {
+          await refreshProfile();
+          setLoading(false);
+        } else {
           setProfile(null);
           setLoading(false);
         }

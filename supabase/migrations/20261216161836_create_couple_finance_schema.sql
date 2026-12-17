@@ -1,5 +1,5 @@
 /*
-# OUR POCKET – couple finance schema
+# Tabungan Bersama – couple finance schema
 
 1. New Tables
 - `spaces` – shared couple finance room.

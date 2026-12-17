@@ -1,0 +1,215 @@
+# 💰 Tabungan Bersama
+
+Aplikasi manajemen keuangan untuk pasangan yang ingin mengelola tabungan bersama dengan bijak.
+
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![React](https://img.shields.io/badge/React-18.3.1-61dafb)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.5.3-blue)
+![Tailwind](https://img.shields.io/badge/Tailwind-3.4.1-38bdf8)
+
+## ✨ Fitur Utama
+
+### 🎯 Manajemen Keuangan
+- **Pencatatan Pemasukan & Pengeluaran** - Catat setiap transaksi dengan detail lengkap
+- **Kategori Tabungan** - Buat target tabungan untuk tujuan tertentu (rumah, liburan, dll)
+- **Alokasi Dana** - Pindahkan uang dari saldo utama ke kategori tabungan
+- **Multi-User Support** - Tracking siapa yang melakukan transaksi (Raju/Jovita)
+
+### 📊 Visualisasi & Laporan
+- **Dashboard Interaktif** - Chart pemasukan vs pengeluaran
+- **Progress Tracking** - Monitor progress target tabungan dengan progress bar
+- **Kontribusi Partner** - Lihat kontribusi masing-masing partner
+- **Filter & Search** - Cari transaksi berdasarkan kategori, pemilik, dan keyword
+
+### 🎨 Desain Modern
+- **Gradasi Biru Mewah** - UI modern dengan glassmorphism
+- **Responsive Design** - Mobile-first design yang nyaman di semua perangkat
+- **Dark/Light Accents** - Warna kontras untuk membedakan pemasukan dan pengeluaran
+- **Smooth Animations** - Transisi halus dan hover effects
+
+## 🚀 Quick Start
+
+### Mode Demo (Tanpa Database)
+
+```bash
+# Install dependencies
+npm install
+
+# Jalankan development server
+npm run dev
+```
+
+Aplikasi akan berjalan di `http://localhost:5173`
+
+**Login Demo:**
+- Pilih **Raju** atau **Jovita** di halaman login
+- Data akan tersimpan di browser (localStorage)
+
+### Mode Production (Dengan Supabase)
+
+1. **Setup Supabase Project**
+   - Buat project di [supabase.com](https://supabase.com)
+   - Jalankan migration SQL di `supabase/migrations/`
+
+2. **Konfigurasi Environment**
+   ```bash
+   # Copy .env.example ke .env
+   cp .env.example .env
+   
+   # Edit .env dan isi dengan credentials Supabase:
+   VITE_SUPABASE_URL=https://your-project.supabase.co
+   VITE_SUPABASE_ANON_KEY=your-anon-key
+   ```
+
+3. **Jalankan Aplikasi**
+   ```bash
+   npm run dev
+   ```
+
+## 📱 Cara Menggunakan
+
+### 1. Login
+- **Mode Demo**: Klik card Raju atau Jovita
+- **Mode Real**: Gunakan email dan password
+
+### 2. Dashboard
+- Lihat total saldo, pemasukan, dan pengeluaran bulan ini
+- Monitor progress target tabungan
+- Cek transaksi terbaru
+
+### 3. Tambah Transaksi
+Klik tombol **+ Tambah Pemasukan** atau **+ Tambah Pengeluaran**:
+- Pilih jenis transaksi (Pemasukan/Pengeluaran/Alokasi)
+- Isi nama transaksi dan nominal
+- Pilih kategori
+- Pilih pemilik (Raju/Jovita)
+- Tambahkan catatan (opsional)
+
+### 4. Kelola Kategori Tabungan
+Buka menu **Kategori Tabungan**:
+- Klik **Buat Kategori**
+- Isi nama, target nominal, dan tanggal target
+- Pilih icon dan warna
+- Alokasikan dana ke kategori
+
+### 5. Lihat Laporan
+- **Riwayat**: Semua transaksi dengan filter
+- **Kontribusi**: Perbandingan kontribusi Raju & Jovita
+- **Laporan**: Analisis bulanan
+
+## 🏗️ Struktur Project
+
+```
+sistem-tabung/
+├── src/
+│   ├── components/        # Komponen UI reusable
+│   │   ├── ui/           # Komponen UI dasar (Modal, Toast, dll)
+│   │   ├── Sidebar.tsx   # Navigasi desktop
+│   │   └── BottomNav.tsx # Navigasi mobile
+│   ├── context/          # React Context untuk state management
+│   │   ├── AuthContext.tsx
+│   │   ├── DataContext.tsx
+│   │   └── ...
+│   ├── pages/            # Halaman-halaman aplikasi
+│   │   ├── AuthPage.tsx
+│   │   ├── DashboardPage.tsx
+│   │   ├── IncomePage.tsx
+│   │   └── ...
+│   ├── lib/              # Utilities & helpers
+│   │   ├── supabase.ts   # Supabase client
+│   │   ├── mockStorage.ts # LocalStorage helper
+│   │   ├── types.ts      # TypeScript types
+│   │   └── utils.ts      # Helper functions
+│   └── main.tsx          # Entry point
+├── supabase/
+│   └── migrations/       # Database migrations
+├── .env                  # Environment variables (create this)
+└── package.json
+```
+
+## 🎨 Tech Stack
+
+- **Framework**: React 18 + TypeScript
+- **Styling**: Tailwind CSS
+- **Charts**: Recharts
+- **Icons**: Lucide React
+- **Database**: Supabase (PostgreSQL)
+- **Storage**: LocalStorage (mode demo)
+
+## 🔧 Development
+
+### Commands
+
+```bash
+# Install dependencies
+npm install
+
+# Development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Type checking
+npm run typecheck
+
+# Linting
+npm run lint
+```
+
+### Environment Variables
+
+```env
+# Supabase Configuration
+VITE_SUPABASE_URL=your-supabase-url
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+## 📊 Database Schema
+
+### Tables
+- **profiles** - User profiles
+- **spaces** - Ruang keuangan bersama
+- **transactions** - Semua transaksi (pemasukan/pengeluaran/alokasi)
+- **savings_categories** - Kategori tabungan
+- **savings_allocations** - Riwayat alokasi ke kategori
+- **monthly_reports** - Laporan bulanan
+
+Lihat detail schema di `supabase/migrations/`
+
+## 🎯 Roadmap
+
+- [ ] Export data ke Excel/PDF
+- [ ] Reminder & notifikasi
+- [ ] Budget planning per kategori
+- [ ] Multi-currency support
+- [ ] Statistik lanjutan
+- [ ] Mobile app (React Native)
+
+## 👥 Users
+
+Aplikasi ini dibuat untuk:
+- **Raju** - Partner 1
+- **Jovita** - Partner 2
+
+## 📄 License
+
+MIT License - bebas digunakan untuk personal maupun komersial
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to:
+- Report bugs
+- Suggest features
+- Submit pull requests
+
+## 💬 Support
+
+Jika ada pertanyaan atau masalah, silakan buat issue di repository ini.
+
+---
+
+**Dibuat dengan ❤️ untuk pasangan yang peduli masa depan**

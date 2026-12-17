@@ -58,13 +58,13 @@ export default function ExpensePage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari pengeluaran..."
-            className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-stone-200 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-sage-400/40 transition"
+            className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-blue-200 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-blue-400/40 transition"
           />
         </div>
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-sage-400/40 transition"
+          className="px-4 py-2.5 rounded-xl border border-blue-200 bg-white text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-blue-400/40 transition"
         >
           <option value="">Semua Kategori</option>
           {usedCategories.map((c) => (
@@ -74,7 +74,7 @@ export default function ExpensePage() {
         <select
           value={ownerFilter}
           onChange={(e) => setOwnerFilter(e.target.value)}
-          className="px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-sage-400/40 transition"
+          className="px-4 py-2.5 rounded-xl border border-blue-200 bg-white text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-blue-400/40 transition"
         >
           <option value="">Semua Pemilik</option>
           <option value={space?.partner1_name}>{space?.partner1_name || 'Pasangan 1'}</option>
@@ -85,20 +85,20 @@ export default function ExpensePage() {
       <div className="flex items-center gap-3 mb-6">
         <button
           onClick={() => openModal('expense')}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-sm font-semibold hover:bg-terracotta-600 transition-colors"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 text-white text-sm font-semibold hover:from-orange-600 hover:to-red-700 transition-all shadow-lg shadow-orange-500/30"
         >
           <Plus size={16} /> Tambah Pengeluaran
         </button>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-6">
-        <div className="bg-white rounded-3xl p-5 border border-stone-100 shadow-sm">
-          <p className="text-xs text-stone-400">Total Pengeluaran</p>
-          <p className="font-display text-xl font-semibold text-terracotta-600 mt-1">{formatRupiah(total)}</p>
+        <div className="bg-white rounded-3xl p-5 border border-red-100 shadow-sm">
+          <p className="text-xs text-stone-500 font-medium">Total Pengeluaran</p>
+          <p className="font-display text-xl font-semibold text-red-700 mt-1">{formatRupiah(total)}</p>
         </div>
-        <div className="bg-white rounded-3xl p-5 border border-stone-100 shadow-sm">
-          <p className="text-xs text-stone-400">Jumlah Catatan</p>
-          <p className="font-display text-xl font-semibold text-stone-900 mt-1">{expenses.length}</p>
+        <div className="bg-white rounded-3xl p-5 border border-blue-100 shadow-sm">
+          <p className="text-xs text-stone-500 font-medium">Jumlah Catatan</p>
+          <p className="font-display text-xl font-semibold text-blue-700 mt-1">{expenses.length}</p>
         </div>
       </div>
 
@@ -131,11 +131,11 @@ export default function ExpensePage() {
                     <td className="py-3 text-stone-500">{t.category}</td>
                     <td className="py-3 text-stone-500">{catName(t.savings_category_id) || 'Saldo Utama'}</td>
                     <td className="py-3 text-stone-500">{t.owner_name}</td>
-                    <td className="py-3 text-right font-semibold text-terracotta-600 whitespace-nowrap">{formatRupiah(Math.abs(t.amount))}</td>
+                    <td className="py-3 text-right font-semibold text-red-700 whitespace-nowrap">{formatRupiah(Math.abs(t.amount))}</td>
                     <td className="py-3 text-right">
                       <button
                         onClick={() => setToDelete(t)}
-                        className="p-2 rounded-lg text-stone-300 hover:text-terracotta-600 hover:bg-terracotta-50 transition-colors"
+                        className="p-2 rounded-lg text-stone-300 hover:text-red-600 hover:bg-red-50 transition-colors"
                         aria-label="Hapus"
                       >
                         <Trash2 size={15} />
