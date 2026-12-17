@@ -6,6 +6,42 @@ Aplikasi manajemen keuangan untuk pasangan yang ingin mengelola tabungan bersama
 ![React](https://img.shields.io/badge/React-18.3.1-61dafb)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.5.3-blue)
 ![Tailwind](https://img.shields.io/badge/Tailwind-3.4.1-38bdf8)
+![Supabase](https://img.shields.io/badge/Supabase-green)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+---
+
+## 🌐 Live Demo
+
+**🚀 Akses Sistem:** [https://sistem-tabung.vercel.app](https://sistem-tabung.vercel.app)  
+**📂 GitHub Repo:** [https://github.com/rajubatuara-lang/sistem-tabung](https://github.com/rajubatuara-lang/sistem-tabung)
+
+**📱 Demo Credentials:**
+```
+Email: raju@example.com | Password: demo123
+Email: jovita@example.com | Password: demo123
+```
+
+> **⚠️ Important:** Setelah deploy, update link di atas dengan URL deployment sebenarnya.
+
+---
+
+---
+
+## 📚 Table of Contents
+
+- [Live Demo](#-live-demo)
+- [Fitur Utama](#-fitur-utama)
+- [Quick Start](#-quick-start)
+- [Cara Menggunakan](#-cara-menggunakan)
+- [Struktur Project](#️-struktur-project)
+- [Tech Stack](#-tech-stack)
+- [Development](#-development)
+- [Database Schema](#-database-schema)
+- [Deployment](#-deployment)
+- [Links](#-links)
+
+---
 
 ## ✨ Fitur Utama
 
@@ -189,11 +225,74 @@ Lihat detail schema di `supabase/migrations/`
 - [ ] Statistik lanjutan
 - [ ] Mobile app (React Native)
 
+## 🚀 Deployment
+
+### Deploy ke Vercel (Recommended)
+
+1. **Push ke GitHub** (sudah dilakukan ✅)
+
+2. **Deploy ke Vercel:**
+   - Buka [vercel.com](https://vercel.com)
+   - Klik **Import Project**
+   - Pilih repository: `rajubatuara-lang/sistem-tabung`
+   - Tambahkan Environment Variables:
+     ```
+     VITE_SUPABASE_URL=https://mpbkfrjsjssqlkoraigb.supabase.co
+     VITE_SUPABASE_ANON_KEY=your-anon-key
+     ```
+   - Klik **Deploy**
+
+3. **Update README** dengan live URL
+
+### Deploy ke Netlify
+
+```bash
+# Install Netlify CLI
+npm install -g netlify-cli
+
+# Build project
+npm run build
+
+# Deploy
+netlify deploy --prod
+```
+
+### Manual Deployment
+
+1. Build production:
+   ```bash
+   npm run build
+   ```
+
+2. Upload folder `dist/` ke hosting (Vercel, Netlify, Firebase, dll)
+
+## 📱 Screenshots
+
+### Dashboard
+![Dashboard](docs/dashboard.png)
+
+### Kategori Tabungan
+![Savings Categories](docs/savings.png)
+
+### Transaksi
+![Transactions](docs/transactions.png)
+
+> Screenshots akan ditambahkan setelah deployment
+
 ## 👥 Users
 
 Aplikasi ini dibuat untuk:
 - **Raju** - Partner 1
 - **Jovita** - Partner 2
+
+## 🔗 Links
+
+- **GitHub Repository**: [https://github.com/rajubatuara-lang/sistem-tabung](https://github.com/rajubatuara-lang/sistem-tabung)
+- **Live Demo**: [https://sistem-tabung.vercel.app](https://sistem-tabung.vercel.app) *(update setelah deploy)*
+- **Supabase Dashboard**: [https://supabase.com/dashboard/project/mpbkfrjsjssqlkoraigb](https://supabase.com/dashboard/project/mpbkfrjsjssqlkoraigb)
+- **Documentation**: 
+  - [Setup Database](SETUP_DATABASE.md)
+  - [Testing Production](TEST_PRODUCTION.md)
 
 ## 📄 License
 
