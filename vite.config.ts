@@ -9,6 +9,7 @@ export default defineConfig(({ mode }) => {
   const supabaseAnonKey = env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY || '';
 
   return {
+    base: '/sistem-tabung/', // GitHub Pages base path
     plugins: [react()],
     resolve: {
       alias: {

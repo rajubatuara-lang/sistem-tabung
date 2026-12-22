@@ -13,7 +13,7 @@ Aplikasi manajemen keuangan untuk pasangan yang ingin mengelola tabungan bersama
 
 ## 🌐 Live Demo
 
-**🚀 Akses Sistem:** [https://sistem-tabung.vercel.app](https://sistem-tabung.vercel.app)  
+**🚀 Akses Sistem:** [https://rajubatuara-lang.github.io/sistem-tabung/](https://rajubatuara-lang.github.io/sistem-tabung/)  
 **📂 GitHub Repo:** [https://github.com/rajubatuara-lang/sistem-tabung](https://github.com/rajubatuara-lang/sistem-tabung)
 
 **📱 Demo Credentials:**
@@ -22,7 +22,7 @@ Email: raju@example.com | Password: demo123
 Email: jovita@example.com | Password: demo123
 ```
 
-> **⚠️ Important:** Setelah deploy, update link di atas dengan URL deployment sebenarnya.
+> **⚠️ Important:** Repository harus **public** dan GitHub Pages harus diaktifkan untuk link ini berfungsi.
 
 ---
 
